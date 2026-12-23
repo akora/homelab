@@ -29,12 +29,6 @@
     dest: "{{ syncthing_config_directory }}/docker-compose.yml"
     mode: '0644'
 
-- name: Stop and remove existing Syncthing container if exists
-  community.docker.docker_container:
-    name: "{{ syncthing_container_name }}"
-    state: absent
-    force_kill: yes
-
 - name: Deploy Syncthing container
   community.docker.docker_compose_v2:
     project_src: "{{ syncthing_config_directory }}"

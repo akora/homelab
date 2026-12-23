@@ -11,15 +11,12 @@ services:
       - PUID={{ syncthing_user_id }}
       - PGID={{ syncthing_group_id }}
       - TZ=UTC
-      # Disable global discovery but keep local discovery
-      - STNOANNOUNCE=1
-      - STNORELAYS=1
-      - STNODEFAULTFOLDERS=1
     volumes:
       - {{ syncthing_data_directory }}:/var/syncthing
     ports:
       - "{{ syncthing_gui_port }}:8384"
-      - "{{ syncthing_listen_port }}:22000"
+      - "{{ syncthing_listen_port }}:22000/tcp"
+      - "{{ syncthing_listen_port }}:22000/udp"
       - "{{ syncthing_discovery_port }}:21027/udp"
     networks:
       - {{ syncthing_network_name }}

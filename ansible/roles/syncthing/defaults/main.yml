@@ -2,7 +2,7 @@
 # Syncthing Role Default Variables
 
 # Deployment settings
-syncthing_image: "syncthing/syncthing:1.27.3"
+syncthing_image: "syncthing/syncthing:2.2.0"
 syncthing_container_name: "syncthing"
 syncthing_network_name: "traefik-net"  # This should match your Traefik network name
 syncthing_data_directory: "/opt/docker/syncthing/data"
@@ -10,7 +10,7 @@ syncthing_config_directory: "/opt/docker/syncthing/config"
 
 # Port settings
 syncthing_gui_port: "8384"  # Web GUI port
-syncthing_listen_port: "22000"  # File transfer port
+syncthing_listen_port: "22000"  # File transfer port (TCP and QUIC/UDP)
 syncthing_discovery_port: "21027"  # Local discovery port (UDP)
 
 # Domain settings
