@@ -11,6 +11,7 @@ services:
       - PUID={{ syncthing_user_id }}
       - PGID={{ syncthing_group_id }}
       - TZ=UTC
+      - STNOBROWSER=1  # No browser in the container to open the GUI with
     volumes:
       - {{ syncthing_data_directory }}:/var/syncthing
     ports:
