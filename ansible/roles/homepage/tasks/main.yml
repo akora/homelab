@@ -54,7 +54,7 @@
       DOCKER_HOST: "{{ homepage_docker_socket }}"
       HOMEPAGE_CONFIG_DIR: "/app/config"
       HOMEPAGE_DOCKER_ENABLE: "true"
-      HOMEPAGE_DOCKER_REFRESH_INTERVAL: "{{ homepage_docker_refresh_interval | default(300) }}"
+      HOMEPAGE_DOCKER_REFRESH_INTERVAL: "{{ homepage_docker_refresh_interval | default(300) | string }}"
       HOMEPAGE_ALLOWED_HOSTS: "{{ homepage_domain }},{{ vault_service_domains.homepage }},*.{{ vault_domain }}"
     labels:
       traefik.enable: "true"

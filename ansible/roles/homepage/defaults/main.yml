@@ -26,6 +26,9 @@ homepage_docker_hosts:
   rpi5-01:
     host: "{{ vault_host_ips.rpi5_01 }}"
     port: 2375
+  zima-01:
+    host: "docker-socket-proxy"  # Local proxy, reached by container name over traefik-net
+    port: 2375
 
 # Homepage UI settings
 homepage_title: "{{ vault_domain }} Homelab"
